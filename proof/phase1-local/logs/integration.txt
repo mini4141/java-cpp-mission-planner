@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: space.planner.EngineClientIT
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in space.planner.EngineClientIT
+-------------------------------------------------------------------------------
+Test set: space.planner.PlanFlowIT
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.17 s -- in space.planner.PlanFlowIT

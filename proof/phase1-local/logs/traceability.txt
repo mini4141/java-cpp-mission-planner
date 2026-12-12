@@ -1,0 +1,7 @@
+REQ-001  code=1 files  tests=4  pass
+REQ-002  code=3 files  tests=1  pass
+REQ-003  code=5 files  tests=1  pass
+REQ-004  code=2 files  tests=3  pass
+REQ-005  code=2 files  tests=1  pass
+REQ-006  code=2 files  tests=2  pass
+traceability: OK, every requirement has code and a passing test

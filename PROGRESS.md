@@ -20,7 +20,7 @@
 - [x] Space project lifecycle and documentation standards: `docs/lifecycle/`, `scripts/trace.sh`, `logs/traceability.txt`
 - [ ] Cloud technologies (containers, managed database, storage): `infra/`, `phase2-cloud/resources.txt`
 - [x] PostgreSQL persistence: `planner/.../Repositories.java`, `logs/junit.txt`
-- [ ] CI/CD: `.github/workflows`, `screenshots/03-ci.png`
+- [x] CI/CD: `.github/workflows`, `screenshots/03-ci.png`
 
 ## Phase 0: scaffold
 
@@ -29,9 +29,9 @@
 ## Phase 1: local (SPECS section 9)
 
 - [x] `tests/`: GoogleTest, JUnit, integration, traceability (`scripts/test-all.sh` green)
-- [ ] `logs/`: visibility windows, gRPC call, traceability
-- [ ] `screenshots/01-map.png`, `02-plan.png`, `03-ci.png`
-- [ ] CI green on `main`
+- [x] `logs/`: visibility windows, gRPC call, traceability
+- [x] `screenshots/01-map.png`, `02-plan.png`, `03-ci.png`
+- [x] CI green on `main`
 
 ## Phase 2: cloud (SPECS section 10)
 

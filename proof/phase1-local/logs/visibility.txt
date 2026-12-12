@@ -1,0 +1,50 @@
+$ GET http://localhost:8080/targets
+[
+    {
+        "id": 1,
+        "name": "Alpha",
+        "lat": 48.0,
+        "lon": 2.0
+    },
+    {
+        "id": 2,
+        "name": "Bravo",
+        "lat": 35.0,
+        "lon": -100.0
+    },
+    {
+        "id": 3,
+        "name": "Charlie",
+        "lat": -33.0,
+        "lon": 151.0
+    }
+]
+
+$ GET http://localhost:8080/targets/1/visibility   (windows computed by the C++ engine)
+[
+    {
+        "start": "2026-01-01T00:14:47Z",
+        "end": "2026-01-01T00:15:03Z",
+        "maxElevationDeg": 10.009002522785924
+    },
+    {
+        "start": "2026-01-01T01:45:38Z",
+        "end": "2026-01-01T01:54:00Z",
+        "maxElevationDeg": 77.09369941724609
+    },
+    {
+        "start": "2026-01-01T03:24:35Z",
+        "end": "2026-01-01T03:27:26Z",
+        "maxElevationDeg": 11.475392248258816
+    },
+    {
+        "start": "2026-01-01T15:01:16Z",
+        "end": "2026-01-01T15:09:40Z",
+        "maxElevationDeg": 87.6621605480767
+    },
+    {
+        "start": "2026-01-01T16:39:06Z",
+        "end": "2026-01-01T16:41:48Z",
+        "maxElevationDeg": 11.37817994993612
+    }
+]

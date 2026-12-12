@@ -1,0 +1,4 @@
+<testsuite name="trace">
+<testcase classname="trace" name="req006_trace_fails_on_an_untested_requirement"/>
+<testcase classname="trace" name="req006_trace_passes_when_every_requirement_is_tested"/>
+</testsuite>

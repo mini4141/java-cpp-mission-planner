@@ -1,0 +1,17 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from Propagator
+[ RUN      ] Propagator.Req001_OrbitalPeriodMatchesKepler
+[       OK ] Propagator.Req001_OrbitalPeriodMatchesKepler (0 ms)
+[ RUN      ] Propagator.Req001_SatelliteSeesItsOwnSubpointStraightUp
+[       OK ] Propagator.Req001_SatelliteSeesItsOwnSubpointStraightUp (0 ms)
+[ RUN      ] Propagator.Req001_KnownCaseWindowCount
+[       OK ] Propagator.Req001_KnownCaseWindowCount (1 ms)
+[ RUN      ] Propagator.Req001_WindowsAreOrderedAndAboveTheMask
+[       OK ] Propagator.Req001_WindowsAreOrderedAndAboveTheMask (1 ms)
+[----------] 4 tests from Propagator (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (3 ms total)
+[  PASSED  ] 4 tests.

@@ -1,0 +1,14 @@
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":-33,"lon":151,"windows":3,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":0,"lon":0,"windows":4,"track_points":2881}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":48,"lon":2,"windows":5,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":35,"lon":-100,"windows":3,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":-33,"lon":151,"windows":3,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":48,"lon":2,"windows":5,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":48,"lon":2,"windows":5,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":35,"lon":-100,"windows":3,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":-33,"lon":151,"windows":3,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":48,"lon":2,"windows":5,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":35,"lon":-100,"windows":3,"track_points":0}
+engine-1  | {"level":"INFO","service":"engine","msg":"visibility","lat":-33,"lon":151,"windows":3,"track_points":0}
+{"@timestamp":"2026-12-12T09:35:49.156139243Z","@version":"1","message":"planned 12 of 12 requests","logger_name":"space.planner.PlanService","thread_name":"http-nio-8080-exec-3","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-12T09:35:52.78402508Z","@version":"1","message":"planned 12 of 12 requests","logger_name":"space.planner.PlanService","thread_name":"http-nio-8080-exec-6","level":"INFO","level_value":20000}

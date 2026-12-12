@@ -16,6 +16,10 @@ else
   INFIX=""; SHOT_URL=http://planner:8080
 fi
 
+# screenshots first: 01-map is taken before the planning run, 02-plan after it
+echo "== screenshots"
+if [ "$PHASE" = "phase2-cloud" ]; then JUNIT="$P/tests"; else JUNIT="$P/tests/playwright"; fi
+bash scripts/playwright.sh app "$SHOT_URL" "$ROOT/$P/screenshots" "$INFIX" "$ROOT/$JUNIT"
 echo "== visibility windows of target 1 (C++ engine, via the planner's gRPC call)"
 {
   echo "\$ GET $BASE_URL/targets"; curl -sf "$BASE_URL/targets" | pretty
@@ -61,7 +65,4 @@ else
   mkdir -p "$P/tests"
 fi
 
-echo "== screenshots"
-if [ "$PHASE" = "phase2-cloud" ]; then JUNIT="$P/tests"; else JUNIT="$P/tests/playwright"; fi
-bash scripts/playwright.sh app "$SHOT_URL" "$ROOT/$P/screenshots" "$INFIX" "$ROOT/$JUNIT"
 echo "capture done: $P"

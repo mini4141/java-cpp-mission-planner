@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="0" disabled="0" errors="0" time="0.003" timestamp="2026-12-12T09:12:22.596" name="AllTests">
+  <testsuite name="Propagator" tests="4" failures="0" disabled="0" skipped="0" errors="0" time="0.003" timestamp="2026-12-12T09:12:22.596">
+    <testcase name="Req001_OrbitalPeriodMatchesKepler" file="/src/engine/tests/test_propagator.cpp" line="13" status="run" result="completed" time="0." timestamp="2026-12-12T09:12:22.596" classname="Propagator" />
+    <testcase name="Req001_SatelliteSeesItsOwnSubpointStraightUp" file="/src/engine/tests/test_propagator.cpp" line="18" status="run" result="completed" time="0." timestamp="2026-12-12T09:12:22.596" classname="Propagator" />
+    <testcase name="Req001_KnownCaseWindowCount" file="/src/engine/tests/test_propagator.cpp" line="23" status="run" result="completed" time="0.001" timestamp="2026-12-12T09:12:22.596" classname="Propagator" />
+    <testcase name="Req001_WindowsAreOrderedAndAboveTheMask" file="/src/engine/tests/test_propagator.cpp" line="29" status="run" result="completed" time="0.001" timestamp="2026-12-12T09:12:22.597" classname="Propagator" />
+  </testsuite>
+</testsuites>
