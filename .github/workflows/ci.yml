@@ -8,6 +8,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
       - name: Lint (shell syntax, Terraform format)
         run: |
           for f in scripts/*.sh tests/*.sh; do bash -n "$f"; done
