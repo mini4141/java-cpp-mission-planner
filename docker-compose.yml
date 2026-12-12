@@ -1,0 +1,55 @@
+name: jcmp
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_DB: planner
+      POSTGRES_USER: planner
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-planner}
+    volumes:
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planner -d planner"]
+      interval: 3s
+      retries: 30
+
+  engine:
+    image: jcmp/engine:local
+    build:
+      context: .
+      dockerfile: engine/Dockerfile
+      target: runtime
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/50051'"]
+      interval: 3s
+      retries: 30
+
+  planner:
+    image: jcmp/planner:local
+    build:
+      context: .
+      dockerfile: planner/Dockerfile
+      target: runtime
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/planner
+      DB_USER: planner
+      DB_PASSWORD: ${DB_PASSWORD:-planner}
+      ENGINE_ADDR: engine:50051
+      EXPORT_DIR: /exports
+    volumes:
+      - exports:/exports
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres: {condition: service_healthy}
+      engine: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP"]
+      interval: 3s
+      retries: 40
+
+volumes:
+  pgdata:
+  exports:

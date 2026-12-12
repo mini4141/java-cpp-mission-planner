@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package missionplanner.v1;
+
+option java_package = "space.planner.grpc";
+option java_multiple_files = true;
+
+// The orbit engine has one call: when can the satellite see a ground target?
+service Engine {
+  rpc Visibility(VisibilityRequest) returns (VisibilityResponse);
+}
+
+message VisibilityRequest {
+  double lat_deg = 1;
+  double lon_deg = 2;
+  int64 from_epoch_s = 3;
+  int64 to_epoch_s = 4;
+  double min_elevation_deg = 5;
+  // When true the response also carries the satellite ground track, sampled every track_step_s.
+  bool include_track = 6;
+  int32 track_step_s = 7;
+}
+
+message Window {
+  int64 start_epoch_s = 1;
+  int64 end_epoch_s = 2;
+  double max_elevation_deg = 3;
+}
+
+message TrackPoint {
+  int64 epoch_s = 1;
+  double lat_deg = 2;
+  double lon_deg = 3;
+}
+
+message VisibilityResponse {
+  repeated Window windows = 1;
+  repeated TrackPoint track = 2;
+}

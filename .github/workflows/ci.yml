@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint (shell syntax, Terraform format)
+        run: |
+          for f in scripts/*.sh tests/*.sh; do bash -n "$f"; done
+          terraform fmt -check -recursive infra
+      - name: Test layers (GoogleTest, JUnit, gRPC integration, Playwright map, traceability)
+        run: bash scripts/test-all.sh
+        env:
+          TEST_OUT: test-reports
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose logs --tail 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: test-reports
+      - name: Stop the stack
+        if: always()
+        run: bash scripts/dev-down.sh

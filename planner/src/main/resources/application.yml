@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: planner
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/planner}
+    username: ${DB_USER:planner}
+    password: ${DB_PASSWORD:planner}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  web:
+    resources:
+      static-locations: ${WEB_DIR:classpath:/static/}
+
+logging:
+  structured:
+    format:
+      console: logstash
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+planner:
+  engine:
+    addr: ${ENGINE_ADDR:localhost:50051}
+    tls: ${ENGINE_TLS:false}
+  horizon:
+    start: 2026-01-01T00:00:00Z
+    hours: 24
+  min-elevation-deg: 10
+  track-step-s: 30
+  export:
+    backend: ${EXPORT_BACKEND:local}
+    dir: ${EXPORT_DIR:./exports}
+    azure-connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}
+    azure-container: ${EXPORT_CONTAINER:plans}
