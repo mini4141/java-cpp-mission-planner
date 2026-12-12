@@ -2,7 +2,9 @@
 # Every local test layer. Everything builds and runs in containers (no JDK, Maven or C++ toolchain needed on the PC).
 # Results land in $TEST_OUT (default .local/test-results); exits non-zero on any failure.
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
-OUT="${TEST_OUT:-$ROOT/.local/test-results}"
+OUT="${TEST_OUT:-.local/test-results}"
+case "$OUT" in /*|?:*) ;; *) OUT="$ROOT/$OUT" ;; esac
+export TEST_OUT="$OUT"   # trace.py reads the results from here
 rm -rf "$OUT"; mkdir -p "$OUT"
 fail=0
 step() { echo; echo "== $*"; }

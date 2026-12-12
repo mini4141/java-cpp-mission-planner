@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.environ.get("TRACE_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REQS = os.environ.get("REQS_FILE") or os.path.join(ROOT, "docs", "requirements.csv")
-RESULTS = os.environ.get("RESULTS_DIR") or os.path.join(ROOT, ".local", "test-results")
+RESULTS = os.environ.get("RESULTS_DIR") or os.environ.get("TEST_OUT") or os.path.join(ROOT, ".local", "test-results")
 OUT = os.environ.get("OUT_DIR") or os.path.join(ROOT, "docs", "lifecycle")
 SRC_DIRS = (os.environ.get("SRC_DIRS") or "engine/src planner/src/main web scripts").split()
 TAG = re.compile(r"REQ-(\d{3})")
