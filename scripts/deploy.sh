@@ -25,7 +25,7 @@ echo "== 3. terraform apply: container apps (Flyway migrates the database when t
 tf apply -auto-approve -var "subscription_id=$SUB" -var deploy_apps=true -var "image_tag=$TAG"
 URL="$(out planner_url)"
 echo "BASE_URL=$URL" > .local/cloud.env
-wait_http "$URL/actuator/health" 150
+wait_http "$URL/actuator/health" 240
 
 echo "== 4. seed targets and the 12 requests"
 bash scripts/seed.sh "$URL"

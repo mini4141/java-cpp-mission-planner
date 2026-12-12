@@ -1,0 +1,9 @@
+ok   resource group rg-java-cpp-mission-planner does not exist
+ok   no Container App for java-cpp-mission-planner
+ok   no Container Apps environment for java-cpp-mission-planner
+ok   no PostgreSQL Flexible Server for java-cpp-mission-planner
+ok   no Container Registry for java-cpp-mission-planner
+ok   no Storage account for java-cpp-mission-planner
+ok   no Log Analytics workspace for java-cpp-mission-planner
+ok   no resource tagged Project=java-cpp-mission-planner
+ok   no Container Apps managed resource group

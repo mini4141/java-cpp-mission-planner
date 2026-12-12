@@ -1,0 +1,23 @@
+$ POST https://planner.victoriousisland-6626e411.southeastasia.azurecontainerapps.io/plan
+horizon 2026-01-01T00:00:00Z to 2026-01-02T00:00:00Z
+12 observations planned, rejected requests: none
+export: blob:plans/plan-1797069206745.json
+  2026-01-01T01:45:38Z .. 2026-01-01T01:46:58Z  Alpha    priority 5  request 10
+  2026-01-01T01:46:58Z .. 2026-01-01T01:48:58Z  Alpha    priority 4  request 4  OK no overlap
+  2026-01-01T01:48:58Z .. 2026-01-01T01:50:38Z  Alpha    priority 2  request 7  OK no overlap
+  2026-01-01T01:50:38Z .. 2026-01-01T01:51:38Z  Alpha    priority 1  request 1  OK no overlap
+  2026-01-01T04:06:32Z .. 2026-01-01T04:07:32Z  Charlie  priority 4  request 9  OK no overlap
+  2026-01-01T04:07:32Z .. 2026-01-01T04:09:12Z  Charlie  priority 3  request 3  OK no overlap
+  2026-01-01T04:09:12Z .. 2026-01-01T04:11:12Z  Charlie  priority 2  request 12  OK no overlap
+  2026-01-01T04:11:12Z .. 2026-01-01T04:12:32Z  Charlie  priority 1  request 6  OK no overlap
+  2026-01-01T08:10:04Z .. 2026-01-01T08:11:04Z  Bravo    priority 5  request 5  OK no overlap
+  2026-01-01T08:11:04Z .. 2026-01-01T08:13:04Z  Bravo    priority 3  request 8  OK no overlap
+  2026-01-01T08:13:04Z .. 2026-01-01T08:14:24Z  Bravo    priority 2  request 2  OK no overlap
+  2026-01-01T08:14:24Z .. 2026-01-01T08:16:04Z  Bravo    priority 1  request 11  OK no overlap
+every item inside a visibility window: True
+
+$ GET https://planner.victoriousisland-6626e411.southeastasia.azurecontainerapps.io/plan (read back from PostgreSQL)
+12 plan items stored
+
+$ GET https://planner.victoriousisland-6626e411.southeastasia.azurecontainerapps.io/requests
+12 requests stored

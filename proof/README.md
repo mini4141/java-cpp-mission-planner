@@ -19,10 +19,20 @@ Every artifact is captured by `scripts/capture-proof.sh` from the running system
 | `phase1-local/logs/lifecycle/` | Generated requirements, design, test report and traceability matrix |
 | `phase1-local/tests/` | JUnit and GoogleTest XML for every layer |
 
-## Phase 2: cloud (Azure Container Apps)
+## Phase 2: cloud (Azure Container Apps, southeastasia, window 09:36 to 10:21 UTC)
 
-See the table at the end of this file once the cloud run is captured.
+| Artifact | What it proves |
+|---|---|
+| `phase2-cloud/screenshots/01-cloud-map.png` | The map page served by the planner container app on a public Azure URL |
+| `phase2-cloud/screenshots/02-cloud-plan.png` | The plan computed in the cloud: Java on Container Apps calling the C++ engine app over gRPC, stored in the private PostgreSQL server |
+| `phase2-cloud/logs/cloud-plan.txt` | Planning run against the cloud: 12 of 12 placed, no overlaps, every item inside a window, 12 requests and 12 plan items stored, export written to Blob Storage |
+| `phase2-cloud/logs/cloud-visibility.txt` | Visibility windows of target 1 from the cloud engine (same values as locally) |
+| `phase2-cloud/resources.txt` | Deployed resources, container apps (engine internal, planner public), private PostgreSQL, plan blobs in the `plans` container |
+| `phase2-cloud/tests/playwright.xml` | The map check (`req005`) run against the cloud URL: passed |
 
 ## Phase 3: destroy
 
-See the table at the end of this file once the cloud run is destroyed.
+| Artifact | What it proves |
+|---|---|
+| `phase3-destroy/destroy.txt` | Terraform destroyed 19 resources |
+| `phase3-destroy/verify-destroyed.txt` | Resource group gone; no Container App, environment, PostgreSQL server, registry, storage account or Log Analytics workspace; nothing tagged for the project; no managed resource group |

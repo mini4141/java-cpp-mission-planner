@@ -1,0 +1,31 @@
+# Resources in rg-java-cpp-mission-planner (az resource list), ids redacted
+Name                                                    Location
+------------------------------------------------------  -------------
+stjcmpitfae                                             southeastasia
+jcmp-itfae.private.postgres.database.azure.com          global
+acrjcmpitfae                                            southeastasia
+id-jcmp-apps                                            southeastasia
+vnet-jcmp                                               southeastasia
+law-jcmp-itfae                                          southeastasia
+jcmp-itfae.private.postgres.database.azure.com/pg-link  global
+cae-jcmp                                                southeastasia
+psql-jcmp-itfae                                         southeastasia
+planner                                                 southeastasia
+engine                                                  southeastasia
+
+# Container apps
+Name     State    Ingress    Transport    Image
+-------  -------  ---------  -----------  ---------------------------------------
+planner  Running  True       Auto         acrjcmpitfae.azurecr.io/jcmp/planner:v1
+engine   Running  False      Http2        acrjcmpitfae.azurecr.io/jcmp/engine:v1
+
+# PostgreSQL Flexible Server (private)
+Name             Sku               State    Version    PublicAccess
+---------------  ----------------  -------  ---------  --------------
+psql-jcmp-itfae  Standard_D2ds_v4  Ready    16         Disabled
+
+# Plan exports in Blob Storage (container plans)
+Blob                     Bytes
+-----------------------  -------
+plan-1797069201345.json  2664
+plan-1797069206745.json  2664

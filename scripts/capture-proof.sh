@@ -62,6 +62,21 @@ if [ "$PHASE" = "phase1-local" ]; then
   bash scripts/trace.sh > "$P/logs/traceability.txt"
   cp docs/lifecycle/*.md "$P/logs/" 2>/dev/null && mkdir -p "$P/logs/lifecycle" && mv "$P"/logs/{requirements,design,test-report,traceability}.md "$P/logs/lifecycle/"
 else
+  source scripts/cloud-lib.sh; az_check
+  echo "== deployed resources and plan export"
+  {
+    echo "# Resources in rg-java-cpp-mission-planner (az resource list), ids redacted"
+    az resource list -g "$RG" --subscription "$SUB" --query "[].{name:name,type:type,location:location}" -o table | tr -d '\r' | redact
+    echo; echo "# Container apps"
+    az containerapp list -g "$RG" --subscription "$SUB" --query "[].{name:name,state:properties.runningStatus,ingress:properties.configuration.ingress.external,transport:properties.configuration.ingress.transport,image:properties.template.containers[0].image}" -o table | tr -d '\r' | redact
+    echo; echo "# PostgreSQL Flexible Server (private)"
+    az postgres flexible-server list -g "$RG" --subscription "$SUB" --query "[].{name:name,sku:sku.name,state:state,version:version,publicAccess:network.publicNetworkAccess}" -o table | tr -d '\r' | redact
+    echo; echo "# Plan exports in Blob Storage (container plans)"
+    SA="$(out storage_account)"
+    KEY="$(az storage account keys list -g "$RG" --subscription "$SUB" -n "$SA" --query '[0].value' -o tsv | tr -d '\r')"
+    az storage blob list --account-name "$SA" --account-key "$KEY" -c plans --query "[].{blob:name,bytes:properties.contentLength}" -o table | tr -d '\r' | redact
+  } > "$P/resources.txt"
+  cat "$P/resources.txt"
   mkdir -p "$P/tests"
 fi
 
